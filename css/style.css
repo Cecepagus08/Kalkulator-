@@ -1,0 +1,100 @@
+
+:root {
+  --bg: #a9f5a9;
+  --panel: #ffffff;
+  --text: #000;
+  --accent: #00a86b;
+  --shadow: 6px 6px 0 #000;
+}
+
+body {
+  background: var(--bg);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.calculator {
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  border: 3px solid var(--text);
+  border-radius: 20px;
+  width: 320px;
+  padding: 20px;
+}
+
+.display {
+  background: #fff;
+  color: var(--text);
+  border: 3px solid var(--text);
+  padding: 15px;
+  border-radius: 12px;
+  text-align: right;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  height: 90px;
+  justify-content: center;
+  overflow-x: auto;
+  transition: 0.3s;
+}
+
+.expression {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: all 0.3s;
+}
+
+.result {
+  font-size: 2rem;
+  font-weight: 700;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s;
+}
+
+.display.show-result .expression {
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+.display.show-result .result {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+button {
+  font-size: 1.3rem;
+  padding: 18px;
+  border: 3px solid var(--text);
+  background: var(--accent);
+  color: var(--text);
+  border-radius: 12px;
+  font-weight: bold;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: 0.2s;
+}
+button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--text);
+}
+button.op {
+  background: #ffd166;
+}
+button.equal {
+  background: #ef476f;
+  color: #fff;
+}
